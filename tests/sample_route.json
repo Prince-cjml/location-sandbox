@@ -1,0 +1,152 @@
+{
+    "name": "Sample — Beijing Olympic Park",
+    "mode": "walking",
+    "total_distance_m": 3200.0,
+    "total_duration_s": 2285.7,
+    "waypoints": [
+        {
+            "lat": 39.9900,
+            "lng": 116.3900,
+            "alt": 45.0,
+            "time_offset_s": 0.0,
+            "speed": 1.4,
+            "heading": 0.0,
+            "step_count": 0
+        },
+        {
+            "lat": 39.9910,
+            "lng": 116.3900,
+            "alt": 45.0,
+            "time_offset_s": 10.0,
+            "speed": 1.4,
+            "heading": 0.0,
+            "step_count": 20
+        },
+        {
+            "lat": 39.9920,
+            "lng": 116.3910,
+            "alt": 45.0,
+            "time_offset_s": 25.0,
+            "speed": 1.4,
+            "heading": 45.0,
+            "step_count": 50
+        },
+        {
+            "lat": 39.9930,
+            "lng": 116.3920,
+            "alt": 46.0,
+            "time_offset_s": 40.0,
+            "speed": 1.4,
+            "heading": 45.0,
+            "step_count": 80
+        },
+        {
+            "lat": 39.9940,
+            "lng": 116.3930,
+            "alt": 46.0,
+            "time_offset_s": 55.0,
+            "speed": 1.4,
+            "heading": 45.0,
+            "step_count": 110
+        },
+        {
+            "lat": 39.9950,
+            "lng": 116.3940,
+            "alt": 46.0,
+            "time_offset_s": 70.0,
+            "speed": 1.4,
+            "heading": 45.0,
+            "step_count": 140
+        },
+        {
+            "lat": 39.9960,
+            "lng": 116.3950,
+            "alt": 47.0,
+            "time_offset_s": 85.0,
+            "speed": 1.4,
+            "heading": 45.0,
+            "step_count": 170
+        },
+        {
+            "lat": 39.9970,
+            "lng": 116.3960,
+            "alt": 47.0,
+            "time_offset_s": 100.0,
+            "speed": 1.4,
+            "heading": 45.0,
+            "step_count": 200
+        },
+        {
+            "lat": 39.9980,
+            "lng": 116.3970,
+            "alt": 47.0,
+            "time_offset_s": 115.0,
+            "speed": 1.4,
+            "heading": 45.0,
+            "step_count": 230
+        },
+        {
+            "lat": 39.9990,
+            "lng": 116.3980,
+            "alt": 48.0,
+            "time_offset_s": 130.0,
+            "speed": 1.4,
+            "heading": 45.0,
+            "step_count": 260
+        },
+        {
+            "lat": 40.0000,
+            "lng": 116.3990,
+            "alt": 48.0,
+            "time_offset_s": 145.0,
+            "speed": 1.4,
+            "heading": 0.0,
+            "step_count": 290
+        },
+        {
+            "lat": 40.0010,
+            "lng": 116.3990,
+            "alt": 48.0,
+            "time_offset_s": 155.0,
+            "speed": 1.4,
+            "heading": 0.0,
+            "step_count": 310
+        },
+        {
+            "lat": 40.0020,
+            "lng": 116.3980,
+            "alt": 48.0,
+            "time_offset_s": 170.0,
+            "speed": 1.4,
+            "heading": -45.0,
+            "step_count": 340
+        },
+        {
+            "lat": 40.0030,
+            "lng": 116.3970,
+            "alt": 49.0,
+            "time_offset_s": 185.0,
+            "speed": 1.4,
+            "heading": -45.0,
+            "step_count": 370
+        },
+        {
+            "lat": 40.0040,
+            "lng": 116.3960,
+            "alt": 49.0,
+            "time_offset_s": 200.0,
+            "speed": 1.4,
+            "heading": -45.0,
+            "step_count": 400
+        },
+        {
+            "lat": 40.0050,
+            "lng": 116.3950,
+            "alt": 49.0,
+            "time_offset_s": 215.0,
+            "speed": 1.4,
+            "heading": -45.0,
+            "step_count": 430
+        }
+    ]
+}

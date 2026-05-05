@@ -1,0 +1,6 @@
+id=robosandbox
+name=RoboSandbox — Motion Planning Noise Simulator
+version=1.0.0
+versionCode=1
+author=RoboSandbox
+description=Zygisk module that intercepts LocationManager and SensorManager to inject noise-added sensor data from a planned reference path. Educational tool for robotics motion planning.
