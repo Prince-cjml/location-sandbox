@@ -51,6 +51,10 @@ public:
         // Install Java method hooks
         LocationManagerHooks::install(env, api, &playback_engine);
         SensorManagerHooks::install(env, api, &playback_engine);
+
+        // Start the push thread that fires location/sensor callbacks
+        // to registered listeners at ~1 Hz.
+        playback_engine.startPushThread(env);
     }
 
     void postAppSpecialize(Api *api, JNIEnv *env, jstring processName) override {
@@ -65,11 +69,31 @@ private:
     JNIEnv *env = nullptr;
     PlaybackEngine playback_engine;
 
-    /** Check if this process should be hooked. */
+    /**
+     * Decide whether to hook this process.
+     *
+     * By default, we hook all packages so location from any app is injected.
+     * To target only specific apps (recommended for testing with a sports app),
+     * uncomment the desired package name below.
+     *
+     * Common sports app package names:
+     *   - Strava:        "com.strava"
+     *   - Nike Run Club: "com.nike.plusgps"
+     *   - Runkeeper:     "com.fitnesskeeper.runkeeper.pro"
+     *   - Adidas Running: "com.runtastic.android"
+     *   - Endomondo:     "com.endomondo.android"
+     */
     bool should_hook_process(const std::string &processName) {
-        // Hook all packages by default
-        // To restrict: return processName == "com.target.app"
-        (void)processName;
+        // Hook ALL processes (default) — injected data flows to every app
+        // that requests location or sensor data.
+        // return true;
+
+        // Uncomment ONE of the following to target a specific sports app:
+        // return processName == "com.strava";
+        // return processName == "com.nike.plusgps";
+        // return processName == "com.fitnesskeeper.runkeeper.pro";
+
+        // For now, hook all for maximum compatibility during testing:
         return true;
     }
 };

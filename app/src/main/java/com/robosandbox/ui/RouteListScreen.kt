@@ -43,7 +43,7 @@ fun RouteListScreen(onRouteSelected: (String) -> Unit) {
                         routes = repository.listRoutes()
                     }
                 },
-                text = { Text("Refresh") }
+                content = { Text("Refresh") }
             )
         }
     ) { padding ->

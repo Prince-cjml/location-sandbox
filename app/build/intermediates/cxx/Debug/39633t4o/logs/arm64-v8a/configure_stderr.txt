@@ -1,0 +1,15 @@
+CMake Warning at CMakeLists.txt:21 (message):
+  zygisk.hpp not found — create include/zygisk.hpp manually
+
+
+CMake Error at CMakeLists.txt:5 (add_library):
+  Cannot find source file:
+
+    src/main/cpp/zygisk_main.cpp
+
+
+CMake Error at CMakeLists.txt:5 (add_library):
+  No SOURCES given to target: zygisk_module
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.

@@ -12,7 +12,8 @@ class LocationManagerHooks {
 public:
     /**
      * Install hooks on LocationManager methods.
-     * Hooks: getLastKnownLocation, requestLocationUpdates, getCurrentLocation
+     * Hooks: getLastKnownLocation, requestLocationUpdates, removeUpdates.
+     * Also hooks Location.isFromMockProvider to return false.
      */
     static void install(JNIEnv *env, zygisk::Api *api, PlaybackEngine *engine);
 
@@ -21,6 +22,7 @@ private:
     static void *orig_getLastKnownLocation;
     static void *orig_requestLocationUpdates;
     static void *orig_removeUpdates;
+    static void *orig_isFromMockProvider;
 
     // Hooked method implementations
     static jobject hooK_getLastKnownLocation(
@@ -32,6 +34,9 @@ private:
 
     static jobject hooK_removeUpdates(
         JNIEnv *env, jobject thiz, jobject listener);
+
+    /** Override isFromMockProvider() to always return false. */
+    static jboolean hooK_isFromMockProvider(JNIEnv *env, jobject thiz);
 
     static PlaybackEngine *s_engine;
 };

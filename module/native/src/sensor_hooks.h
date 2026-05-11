@@ -15,6 +15,7 @@ public:
 private:
     static void *orig_registerListener;
     static void *orig_getDefaultSensor;
+    static void *orig_unregisterListener;
 
     static jint hooK_registerListener(
         JNIEnv *env, jobject thiz, jobject listener,
@@ -22,6 +23,9 @@ private:
 
     static jobject hooK_getDefaultSensor(
         JNIEnv *env, jobject thiz, jint type);
+
+    static void hooK_unregisterListener(
+        JNIEnv *env, jobject thiz, jobject listener);
 
     static PlaybackEngine *s_engine;
 };

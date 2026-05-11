@@ -1,0 +1,161 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.robosandbox"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+11-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:4:5-79
+11-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:4:22-76
+12    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+12-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:5:5-81
+12-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:5:22-78
+13    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION" />
+13-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:6:5-79
+13-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:6:22-76
+14    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+14-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:7:5-77
+14-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:7:22-74
+15    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+15-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:8:5-86
+15-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:8:22-83
+16    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+16-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:9:5-77
+16-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:9:22-74
+17    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+17-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:10:5-78
+17-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:10:22-75
+18
+19    <permission
+19-->[androidx.core:core:1.12.0] /home/xiyao/.gradle/caches/transforms-3/7903353e0eb2da8f4ac30497e3459690/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+20        android:name="com.robosandbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+20-->[androidx.core:core:1.12.0] /home/xiyao/.gradle/caches/transforms-3/7903353e0eb2da8f4ac30497e3459690/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+21        android:protectionLevel="signature" />
+21-->[androidx.core:core:1.12.0] /home/xiyao/.gradle/caches/transforms-3/7903353e0eb2da8f4ac30497e3459690/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+22
+23    <uses-permission android:name="com.robosandbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+23-->[androidx.core:core:1.12.0] /home/xiyao/.gradle/caches/transforms-3/7903353e0eb2da8f4ac30497e3459690/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+23-->[androidx.core:core:1.12.0] /home/xiyao/.gradle/caches/transforms-3/7903353e0eb2da8f4ac30497e3459690/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+24
+25    <application
+25-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:12:5-33:19
+26        android:allowBackup="true"
+26-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:13:9-35
+27        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+27-->[androidx.core:core:1.12.0] /home/xiyao/.gradle/caches/transforms-3/7903353e0eb2da8f4ac30497e3459690/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+28        android:debuggable="true"
+29        android:extractNativeLibs="false"
+30        android:label="@string/app_name"
+30-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:14:9-41
+31        android:supportsRtl="true"
+31-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:15:9-35
+32        android:theme="@style/Theme.RoboSandbox" >
+32-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:16:9-49
+33        <activity
+33-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:18:9-26:20
+34            android:name="com.robosandbox.ui.MainActivity"
+34-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:19:13-44
+35            android:exported="true"
+35-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:20:13-36
+36            android:theme="@style/Theme.RoboSandbox" >
+36-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:21:13-53
+37            <intent-filter>
+37-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:22:13-25:29
+38                <action android:name="android.intent.action.MAIN" />
+38-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:23:17-69
+38-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:23:25-66
+39
+40                <category android:name="android.intent.category.LAUNCHER" />
+40-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:24:17-77
+40-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:24:27-74
+41            </intent-filter>
+42        </activity>
+43
+44        <service
+44-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:28:9-31:40
+45            android:name="com.robosandbox.service.SimulationService"
+45-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:29:13-54
+46            android:exported="false"
+46-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:31:13-37
+47            android:foregroundServiceType="location" />
+47-->/home/xiyao/Documents/Projects/location-sandbox/app/src/main/AndroidManifest.xml:30:13-53
+48
+49        <provider
+49-->[androidx.emoji2:emoji2:1.3.0] /home/xiyao/.gradle/caches/transforms-3/b965974756541235334ed409c2e0b1e8/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+50            android:name="androidx.startup.InitializationProvider"
+50-->[androidx.emoji2:emoji2:1.3.0] /home/xiyao/.gradle/caches/transforms-3/b965974756541235334ed409c2e0b1e8/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+51            android:authorities="com.robosandbox.androidx-startup"
+51-->[androidx.emoji2:emoji2:1.3.0] /home/xiyao/.gradle/caches/transforms-3/b965974756541235334ed409c2e0b1e8/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+52            android:exported="false" >
+52-->[androidx.emoji2:emoji2:1.3.0] /home/xiyao/.gradle/caches/transforms-3/b965974756541235334ed409c2e0b1e8/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+53            <meta-data
+53-->[androidx.emoji2:emoji2:1.3.0] /home/xiyao/.gradle/caches/transforms-3/b965974756541235334ed409c2e0b1e8/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+54                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+54-->[androidx.emoji2:emoji2:1.3.0] /home/xiyao/.gradle/caches/transforms-3/b965974756541235334ed409c2e0b1e8/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+55                android:value="androidx.startup" />
+55-->[androidx.emoji2:emoji2:1.3.0] /home/xiyao/.gradle/caches/transforms-3/b965974756541235334ed409c2e0b1e8/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+56            <meta-data
+56-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/xiyao/.gradle/caches/transforms-3/74492ea5421e19e165e187b196b171f9/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+57                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+57-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/xiyao/.gradle/caches/transforms-3/74492ea5421e19e165e187b196b171f9/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+58                android:value="androidx.startup" />
+58-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/xiyao/.gradle/caches/transforms-3/74492ea5421e19e165e187b196b171f9/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+59            <meta-data
+59-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+60                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+60-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+61                android:value="androidx.startup" />
+61-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+62        </provider>
+63
+64        <activity
+64-->[androidx.compose.ui:ui-tooling-android:1.6.1] /home/xiyao/.gradle/caches/transforms-3/7e7bf05e3e7b0b77e446d66ef35a7c5b/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
+65            android:name="androidx.compose.ui.tooling.PreviewActivity"
+65-->[androidx.compose.ui:ui-tooling-android:1.6.1] /home/xiyao/.gradle/caches/transforms-3/7e7bf05e3e7b0b77e446d66ef35a7c5b/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
+66            android:exported="true" />
+66-->[androidx.compose.ui:ui-tooling-android:1.6.1] /home/xiyao/.gradle/caches/transforms-3/7e7bf05e3e7b0b77e446d66ef35a7c5b/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
+67
+68        <receiver
+68-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+69            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+69-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+70            android:directBootAware="false"
+70-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+71            android:enabled="true"
+71-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+72            android:exported="true"
+72-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+73            android:permission="android.permission.DUMP" >
+73-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+74            <intent-filter>
+74-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+75                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+76            </intent-filter>
+77            <intent-filter>
+77-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+78                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+78-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+78-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+79            </intent-filter>
+80            <intent-filter>
+80-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+81                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+81-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+81-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+82            </intent-filter>
+83            <intent-filter>
+83-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+84                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+84-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+84-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/xiyao/.gradle/caches/transforms-3/ac4ee2e1d95164708ffe250d26a21c6f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+85            </intent-filter>
+86        </receiver>
+87    </application>
+88
+89</manifest>

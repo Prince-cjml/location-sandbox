@@ -36,6 +36,7 @@ def haversine(a: Tuple[float, float], b: Tuple[float, float]) -> float:
     A = sin_lat * sin_lat + math.cos(math.radians(a[0])) * math.cos(
         math.radians(b[0])
     ) * sin_lng * sin_lng
+    A = max(0.0, min(1.0, A))  # clamp to avoid floating-point domain errors
     return R * 2 * math.atan2(math.sqrt(A), math.sqrt(1 - A))
 
 
@@ -62,17 +63,17 @@ def add_gps_noise(
     total_x = wx + ou_x
     total_y = wy + ou_y
 
-    noisy_lat = lat + math.degrees(total_x / 111_320.0)
+    noisy_lat = lat + total_x / 111_320.0
     lat_rad = math.radians(lat)
-    noisy_lng = lng + math.degrees(total_y / (111_320.0 * math.cos(lat_rad)))
+    noisy_lng = lng + total_y / (111_320.0 * math.cos(lat_rad))
 
     # Outlier
     if np.random.random() < outlier_prob:
         angle = np.random.uniform(0, 2 * math.pi)
         jump_lat = outlier_mag * math.cos(angle) / 111_320.0
         jump_lng = outlier_mag * math.sin(angle) / (111_320.0 * math.cos(lat_rad))
-        noisy_lat += math.degrees(jump_lat)
-        noisy_lng += math.degrees(jump_lng)
+        noisy_lat += jump_lat
+        noisy_lng += jump_lng
 
     dev_m = haversine((lat, lng), (noisy_lat, noisy_lng))
     step_m = math.sqrt(total_x**2 + total_y**2)
@@ -95,11 +96,22 @@ def monte_carlo_gps(
     for run in range(n_runs):
         ou_state = (0.0, 0.0)
         for i, wp in enumerate(waypoints):
-            dt = 1.0  # waypoints are ~1s apart
-            if i > 0:
+            # Subdivide large gaps into 1-second steps to avoid OU divergence
+            if i == 0:
+                dt = 1.0
+            else:
                 dt = wp["time_offset_s"] - waypoints[i - 1]["time_offset_s"]
+            # Step the noise process in smaller increments for large gaps
+            if dt > 2.0 and i > 0:
+                n_steps = max(2, int(round(dt)))
+                step_dt = dt / n_steps
+                for _ in range(n_steps):
+                    _, _, _, _, ou_state = add_gps_noise(
+                        wp["lat"], wp["lng"], sigma_m=sigma_m, ou_state=ou_state, dt=step_dt
+                    )
+            # Apply noise at the waypoint
             _, _, dev_m, _, ou_state = add_gps_noise(
-                wp["lat"], wp["lng"], sigma_m=sigma_m, ou_state=ou_state, dt=dt
+                wp["lat"], wp["lng"], sigma_m=sigma_m, ou_state=ou_state, dt=min(dt, 2.0)
             )
             deviations[run, i] = dev_m
 
@@ -165,9 +177,20 @@ def plot_analysis(
     for _ in range(3):
         noisy_lats, noisy_lngs = [], []
         ou_state = (0.0, 0.0)
-        for wp in waypoints:
+        for i, wp in enumerate(waypoints):
+            if i == 0:
+                dt = 1.0
+            else:
+                dt = wp["time_offset_s"] - waypoints[i - 1]["time_offset_s"]
+            if dt > 2.0 and i > 0:
+                n_steps = max(2, int(round(dt)))
+                step_dt = dt / n_steps
+                for _ in range(n_steps):
+                    _, _, _, _, ou_state = add_gps_noise(
+                        wp["lat"], wp["lng"], sigma_m=sigma_m, ou_state=ou_state, dt=step_dt
+                    )
             nl, nln, _, _, ou_state = add_gps_noise(
-                wp["lat"], wp["lng"], sigma_m=sigma_m, ou_state=ou_state
+                wp["lat"], wp["lng"], sigma_m=sigma_m, ou_state=ou_state, dt=min(dt, 2.0)
             )
             noisy_lats.append(nl)
             noisy_lngs.append(nln)

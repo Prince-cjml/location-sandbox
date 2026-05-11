@@ -3,7 +3,7 @@ package com.robosandbox.engine
 import com.robosandbox.data.NoiseConfig
 import com.robosandbox.data.Waypoint
 import kotlin.math.*
-import kotlin.random.Random
+import java.util.Random
 
 /**
  * Noise model engine: adds realistic sensor noise to a reference path.
@@ -18,7 +18,7 @@ import kotlin.random.Random
  */
 class NoiseModel(private val config: NoiseConfig) {
 
-    private val rng = Random.Default
+    private val rng = java.util.Random()
 
     // Ornstein-Uhlenbeck state (persistent across samples for auto-correlated noise)
     private var ouX: Double = 0.0
@@ -51,18 +51,21 @@ class NoiseModel(private val config: NoiseConfig) {
     fun addGpsNoise(wp: Waypoint, dtSec: Double): NoisyGpsReading {
         val (latNoise, lngNoise) = sampleGpsNoise2d(dtSec)
 
-        val noisyLat = wp.latitude + Math.toDegrees(latNoise / 111_320.0)
-        val noisyLng = wp.longitude + Math.toDegrees(lngNoise / (111_320.0 * cos(Math.toRadians(wp.latitude))))
+        // FIXED: latNoise/lngNoise are in meters; dividing by 111320 gives degrees directly.
+        // No Math.toDegrees() needed — that would multiply by 57.3, amplifying noise 57×!
+        val noisyLat = wp.latitude + latNoise / 111_320.0
+        val latRad = Math.toRadians(wp.latitude)
+        val noisyLng = wp.longitude + lngNoise / (111_320.0 * cos(latRad))
 
         val altNoise = rng.nextGaussian() * config.gpsAltitudeSigma
         val noisyAlt = wp.altitude + altNoise
 
-        // Outlier check
+        // Outlier check (jumpM / 111320 is already in degrees — no Math.toDegrees needed)
         val (finalLat, finalLng) = if (rng.nextFloat() < config.gpsOutlierProb) {
             val angle = rng.nextDouble() * 2 * PI
             val jumpM = config.gpsOutlierMagnitude.toDouble()
             val dLat = jumpM * cos(angle) / 111_320.0
-            val dLng = jumpM * sin(angle) / (111_320.0 * cos(Math.toRadians(wp.latitude)))
+            val dLng = jumpM * sin(angle) / (111_320.0 * cos(latRad))
             Pair(noisyLat + dLat, noisyLng + dLng)
         } else {
             Pair(noisyLat, noisyLng)
@@ -81,10 +84,12 @@ class NoiseModel(private val config: NoiseConfig) {
         // Ornstein-Uhlenbeck (auto-correlated drift)
         val theta = config.gpsOrtTheta.toDouble()
         val sigma = config.gpsOrtSigma.toDouble()
-        val sqrtDt = sqrt(dtSec)
+        // Cap dt to prevent OU divergence when dt is unexpectedly large
+        val safeDt = minOf(dtSec, 0.1)
+        val sqrtDt = sqrt(safeDt)
 
-        ouX += -theta * ouX * dtSec + sigma * sqrtDt * rng.nextGaussian()
-        ouY += -theta * ouY * dtSec + sigma * sqrtDt * rng.nextGaussian()
+        ouX += -theta * ouX * safeDt + sigma * sqrtDt * rng.nextGaussian()
+        ouY += -theta * ouY * safeDt + sigma * sqrtDt * rng.nextGaussian()
 
         val totalX = wx + ouX
         val totalY = wy + ouY
@@ -101,7 +106,7 @@ class NoiseModel(private val config: NoiseConfig) {
      */
     fun addAccelNoise(idealX: Float, idealY: Float, idealZ: Float, dtSec: Double): FloatArray {
         // Bias drift (slow random walk)
-        val sqrtDt = sqrt(dtSec)
+        val sqrtDt = sqrt(dtSec).toFloat()
         accelBiasDriftX += (rng.nextGaussian().toFloat() * 0.01f * sqrtDt)
         accelBiasDriftY += (rng.nextGaussian().toFloat() * 0.01f * sqrtDt)
         accelBiasDriftZ += (rng.nextGaussian().toFloat() * 0.01f * sqrtDt)
@@ -122,7 +127,7 @@ class NoiseModel(private val config: NoiseConfig) {
         val mz = idealX * cross + idealY * cross + idealZ * sz
 
         // Velocity random walk (white noise)
-        val rw = config.accelRandomWalkSigma / sqrtDt.coerceAtLeast(1e-6).toFloat()
+        val rw = config.accelRandomWalkSigma / sqrtDt.coerceAtLeast(1e-6f)
         val nx = mx + totalBiasX + rng.nextGaussian().toFloat() * rw
         val ny = my + totalBiasY + rng.nextGaussian().toFloat() * rw
         val nz = mz + totalBiasZ + rng.nextGaussian().toFloat() * rw
@@ -139,7 +144,7 @@ class NoiseModel(private val config: NoiseConfig) {
      * Base reading should be the ideal angular velocity.
      */
     fun addGyroNoise(idealX: Float, idealY: Float, idealZ: Float, dtSec: Double): FloatArray {
-        val sqrtDt = sqrt(dtSec)
+        val sqrtDt = sqrt(dtSec).toFloat()
 
         // Bias drift
         gyroBiasDriftX += (rng.nextGaussian().toFloat() * 0.005f * sqrtDt)
@@ -160,7 +165,7 @@ class NoiseModel(private val config: NoiseConfig) {
         val mz = idealZ * sz + totalBiasZ
 
         // Angular random walk
-        val arw = config.gyroAngularRandomWalk / sqrtDt.coerceAtLeast(1e-6).toFloat()
+        val arw = config.gyroAngularRandomWalk / sqrtDt.coerceAtLeast(1e-6f)
         val nx = mx + rng.nextGaussian().toFloat() * arw
         val ny = my + rng.nextGaussian().toFloat() * arw
         val nz = mz + rng.nextGaussian().toFloat() * arw

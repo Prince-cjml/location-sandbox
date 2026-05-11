@@ -16,6 +16,7 @@
 void *LocationManagerHooks::orig_getLastKnownLocation = nullptr;
 void *LocationManagerHooks::orig_requestLocationUpdates = nullptr;
 void *LocationManagerHooks::orig_removeUpdates = nullptr;
+void *LocationManagerHooks::orig_isFromMockProvider = nullptr;
 PlaybackEngine *LocationManagerHooks::s_engine = nullptr;
 
 void LocationManagerHooks::install(JNIEnv *env, zygisk::Api *api, PlaybackEngine *engine) {
@@ -48,7 +49,25 @@ void LocationManagerHooks::install(JNIEnv *env, zygisk::Api *api, PlaybackEngine
         (void *)hooK_removeUpdates,
         &orig_removeUpdates);
 
-    LOGI("LocationManager hooks installed");
+    // CRITICAL: Hook Location.isFromMockProvider() to return false.
+    // Sports apps check this and ignore mock locations.
+    // By returning false, our injected location appears as a real GPS fix.
+    api->hookJniNative(
+        env,
+        "android/location/Location",
+        "isFromMockProvider",
+        "()Z",
+        (void *)hooK_isFromMockProvider,
+        &orig_isFromMockProvider);
+
+    LOGI("LocationManager hooks installed (including isFromMockProvider)");
+}
+
+jboolean LocationManagerHooks::hooK_isFromMockProvider(JNIEnv *env, jobject thiz) {
+    // Always return false — the injected location is NOT from a mock provider
+    // as far as the target app is concerned. This bypasses the check that
+    // sports apps use to reject mock locations.
+    return JNI_FALSE;
 }
 
 jobject LocationManagerHooks::hooK_getLastKnownLocation(JNIEnv *env, jobject thiz, jstring provider) {

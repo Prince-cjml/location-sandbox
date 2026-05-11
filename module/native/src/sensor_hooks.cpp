@@ -16,9 +16,10 @@
 // Static members
 void *SensorManagerHooks::orig_registerListener = nullptr;
 void *SensorManagerHooks::orig_getDefaultSensor = nullptr;
+void *SensorManagerHooks::orig_unregisterListener = nullptr;
 PlaybackEngine *SensorManagerHooks::s_engine = nullptr;
 
-// Sensor types
+// Android sensor type constants
 constexpr int SENSOR_TYPE_ACCELEROMETER = 1;
 constexpr int SENSOR_TYPE_GYROSCOPE = 4;
 constexpr int SENSOR_TYPE_STEP_COUNTER = 19;
@@ -38,7 +39,16 @@ void SensorManagerHooks::install(JNIEnv *env, zygisk::Api *api, PlaybackEngine *
         (void *)hooK_registerListener,
         &orig_registerListener);
 
-    // Hook getDefaultSensor
+    // Hook unregisterListener so we clean up properly
+    api->hookJniNative(
+        env,
+        "android/hardware/SensorManager",
+        "unregisterListener",
+        "(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;)V",
+        (void *)hooK_unregisterListener,
+        &orig_unregisterListener);
+
+    // Hook getDefaultSensor — we pass through to original, but log for debugging
     api->hookJniNative(
         env,
         "android/hardware/SensorManager",
@@ -47,7 +57,7 @@ void SensorManagerHooks::install(JNIEnv *env, zygisk::Api *api, PlaybackEngine *
         (void *)hooK_getDefaultSensor,
         &orig_getDefaultSensor);
 
-    LOGI("SensorManager hooks installed");
+    LOGI("SensorManager hooks installed (register/unregister/getDefaultSensor)");
 }
 
 jint SensorManagerHooks::hooK_registerListener(
@@ -61,11 +71,19 @@ jint SensorManagerHooks::hooK_registerListener(
     LOGI("Sensor registered: type=%d, period=%d us", sensorType, samplingPeriodUs);
 
     // Register the listener in the playback engine for this sensor type
+    // The push thread will inject data into these listeners periodically.
     s_engine->registerSensorListener(env, listener, sensorType, samplingPeriodUs);
 
-    // Call original to maintain API contract
+    // Call original to maintain API contract (so the app gets real sensor data too)
     auto func = reinterpret_cast<decltype(&hooK_registerListener)>(orig_registerListener);
     return func(env, thiz, listener, sensor, samplingPeriodUs, maxBatchLatencyUs);
+}
+
+void SensorManagerHooks::hooK_unregisterListener(
+    JNIEnv *env, jobject thiz, jobject listener) {
+    LOGI("Sensor unregisterListener called");
+    auto func = reinterpret_cast<decltype(&hooK_unregisterListener)>(orig_unregisterListener);
+    func(env, thiz, listener);
 }
 
 jobject SensorManagerHooks::hooK_getDefaultSensor(JNIEnv *env, jobject thiz, jint type) {
@@ -73,8 +91,7 @@ jobject SensorManagerHooks::hooK_getDefaultSensor(JNIEnv *env, jobject thiz, jin
     jobject sensor = func(env, thiz, type);
 
     if (sensor == nullptr) {
-        // If sensor doesn't exist, we can optionally create a mock
-        LOGI("getDefaultSensor(%d) returned null", type);
+        LOGI("getDefaultSensor(%d) returned null — sensor may not exist on this device", type);
     }
 
     return sensor;

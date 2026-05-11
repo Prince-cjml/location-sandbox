@@ -60,6 +60,62 @@ static void handle_command(const char *cmd, int client_fd) {
     }
 }
 
+static void handle_client(int client_fd) {
+    char buf[BUF_SIZE];
+    ssize_t pos = 0;
+
+    // Read loop: keep the connection open for streaming FRAME data
+    while (g_running) {
+        ssize_t n = read(client_fd, buf + pos, sizeof(buf) - 1 - pos);
+        if (n <= 0) {
+            // Connection closed or error
+            break;
+        }
+
+        buf[pos + n] = '\0';
+
+        // Process complete lines
+        char *line = buf;
+        while (line && *line) {
+            char *newline = strchr(line, '\n');
+            if (!newline) {
+                // Incomplete line: move to buffer start and continue reading
+                ssize_t remaining = (buf + pos + n) - line;
+                if (remaining > 0 && line != buf) {
+                    memmove(buf, line, remaining);
+                    pos = remaining;
+                } else if (remaining >= (ssize_t)sizeof(buf) - 1) {
+                    // Buffer overflow: drain it
+                    buf[0] = '\0';
+                    pos = 0;
+                } else {
+                    pos = remaining;
+                }
+                break;
+            }
+
+            *newline = '\0';
+            handle_command(line, client_fd);
+
+            if (strncmp(line, "STOP", 4) == 0) {
+                // STOP should close the connection
+                close(client_fd);
+                return;
+            }
+
+            line = newline + 1;
+        }
+
+        // Reset buffer if fully consumed
+        if (line == buf) {
+            buf[0] = '\0';
+            pos = 0;
+        }
+    }
+
+    close(client_fd);
+}
+
 static void *server_thread(void *arg) {
     (void)arg;
     int server_fd = socket(AF_UNIX, SOCK_STREAM, 0);
@@ -74,7 +130,6 @@ static void *server_thread(void *arg) {
     strncpy(addr.sun_path + 1, SOCKET_PATH, sizeof(addr.sun_path) - 2);
     // Using abstract namespace (leading null byte)
 
-    unlink(addr.sun_path);
     if (bind(server_fd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
         LOGE("Failed to bind socket");
         close(server_fd);
@@ -87,34 +142,21 @@ static void *server_thread(void *arg) {
         return nullptr;
     }
 
-    LOGI("IPC server listening on @%s", SOCKET_PATH);
+    LOGI("IPC server listening on @%s (streaming mode)", SOCKET_PATH);
     g_running = true;
 
     while (g_running) {
         struct sockaddr_un client_addr;
         socklen_t client_len = sizeof(client_addr);
         int client_fd = accept(server_fd, (struct sockaddr *)&client_addr, &client_len);
-        if (client_fd < 0)
+        if (client_fd < 0) {
+            if (g_running)
+                LOGE("accept() failed");
             break;
-
-        char buf[BUF_SIZE];
-        ssize_t n = read(client_fd, buf, sizeof(buf) - 1);
-        if (n > 0) {
-            buf[n] = '\0';
-            // Handle each line as a separate command
-            char *line = buf;
-            while (line && *line) {
-                char *newline = strchr(line, '\n');
-                if (newline)
-                    *newline = '\0';
-                handle_command(line, client_fd);
-                if (newline)
-                    line = newline + 1;
-                else
-                    break;
-            }
         }
-        close(client_fd);
+
+        // Handle this client connection (reads multiple commands/FRAMEs)
+        handle_client(client_fd);
     }
 
     close(server_fd);
